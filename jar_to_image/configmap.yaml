@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: java-otel-config
+  namespace: workshop
+data:
+  JAVA_OPTS: >
+    -javaagent:/otel/opentelemetry-javaagent.jar
+    -Dotel.service.name=my-spring-boot-database
+    -Dotel.resource.attributes=deployment.environment=development,host.os=Linux
+    -Dotel.exporter.otlp.endpoint=http://workshop-otel-collector-collector:4317
+    -Dotel.exporter.otlp.protocol=grpc
+    -Dotel.metrics.exporter=none
+    -Dotel.logs.exporter=none
+    -Dotel.javaagent.debug=true

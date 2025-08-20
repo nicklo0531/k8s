@@ -1,0 +1,19 @@
+apiVersion: v2
+name: workshop
+description: A Helm chart that combines Kafka, PostgreSQL, and Redis using Bitnami charts.
+type: application
+version: 0.1.0
+appVersion: "1.0"
+
+dependencies:
+  - name: kafka
+    version: 32.3.8
+    repository: https://charts.bitnami.com/bitnami
+
+  - name: postgresql
+    version: 16.7.21
+    repository: "file://charts/postgresql"
+
+  - name: redis
+    version: 21.2.13
+    repository: "file://charts/redis"

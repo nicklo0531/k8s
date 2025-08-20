@@ -1,0 +1,61 @@
+# ===========================
+# Kafka Configuration
+# ===========================
+kafka:
+  enabled: true
+  replicaCount: 3
+  auth:
+    enabled: false
+  zookeeper:
+    enabled: false
+  listeners:
+    client:
+      protocol: PLAINTEXT
+  metrics:
+    kafka:
+      enabled: true
+    jmx:
+      enabled: false
+  kraft:
+    enabled: true
+
+# ===========================
+# Redis Configuration
+# ===========================
+redis:
+  enabled: true
+  architecture: standalone
+  auth:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
+# ===========================
+# PostgreSQL Configuration
+# ===========================
+postgresql:
+  enabled: true
+  auth:
+    username: user
+    password: passw0rd
+    database: postgres
+  primary:
+    persistence:
+      enabled: false
+
+# ===========================
+# Application Configuration
+# ===========================
+app:
+  image:
+    repository: workshop-app
+    tag: latest
+  replicaCount: 1
+  env:
+    - name: DATABASE_URL
+      value: "postgresql://myuser:mypassword@my-app-postgresql:5432/mydb"
+    - name: REDIS_URL
+      value: "redis://my-app-redis-master:6379"
+    - name: KAFKA_BROKER
+      value: "my-app-kafka:9092"
